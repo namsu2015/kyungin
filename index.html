@@ -3,683 +3,314 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="KyungIn Nam is an Electrical Engineering student at the University of California, Irvine, working on computer architecture, AI hardware, and RTL design.">
+  <meta name="description" content="KyungIn Nam, undergraduate researcher in computer architecture and hardware-software co-design for machine learning at UC Irvine.">
   <title>KyungIn Nam</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Literata:opsz,wght@7..72,600&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: light dark;
-      --color-bg: #fafafa;
-      --color-surface: #ffffff;
-      --color-text: #171717;
-      --color-muted: #5f6368;
-      --color-border: #d9dce1;
-      --color-accent: #2457c5;
-      --color-accent-soft: #e9effc;
-      --color-focus: #1746ad;
-      --space: 0.5rem;
-      --content-width: 72rem;
-      --text-width: 68ch;
+      --paper: #ffffff;
+      --ink: #1b1f24;
+      --muted: #56606c;
+      --rule: #dbe3ec;
+      --blue: #0064a4;      /* UCI blue */
+      --blue-deep: #004b7c;
+      --gold: #ffd200;      /* UCI gold */
+      --band: #eef4fa;
+      --link: #0064a4;
+      --wide: 60rem;
+      --text: 68ch;
     }
-
     @media (prefers-color-scheme: dark) {
       :root {
-        --color-bg: #101113;
-        --color-surface: #15171a;
-        --color-text: #f1f3f5;
-        --color-muted: #b2b7c0;
-        --color-border: #34383f;
-        --color-accent: #8eafff;
-        --color-accent-soft: #1d2b4c;
-        --color-focus: #aec4ff;
+        --paper: #0e1c2b;
+        --ink: #eef1f4;
+        --muted: #a9b4c0;
+        --rule: #24364a;
+        --band: #132a40;
+        --link: #8cc8f0;
       }
     }
-
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 5rem;
-    }
-
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-padding-top: 1.5rem; }
     body {
       margin: 0;
-      background: var(--color-bg);
-      color: var(--color-text);
-      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      font-size: 1.03125rem;
-      line-height: 1.62;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-    }
-
-    a {
-      color: var(--color-accent);
-      text-decoration-thickness: 0.08em;
-      text-underline-offset: 0.2em;
-    }
-
-    a:hover {
-      color: var(--color-text);
-    }
-
-    a:focus-visible {
-      border-radius: 0.2rem;
-      outline: 3px solid var(--color-focus);
-      outline-offset: 4px;
-    }
-
-    .skip-link {
-      position: fixed;
-      top: var(--space);
-      left: var(--space);
-      z-index: 20;
-      padding: calc(var(--space) * 1.5) calc(var(--space) * 2);
-      background: var(--color-text);
-      color: var(--color-bg);
-      transform: translateY(-160%);
-    }
-
-    .skip-link:focus {
-      transform: translateY(0);
-    }
-
-    .shell {
-      width: min(100% - 3rem, var(--content-width));
-      margin-inline: auto;
-    }
-
-    .site-header {
-      border-bottom: 1px solid var(--color-border);
-      background: var(--color-bg);
-    }
-
-    .site-header .shell {
-      display: flex;
-      min-height: 4.5rem;
-      align-items: center;
-      justify-content: space-between;
-      gap: calc(var(--space) * 4);
-    }
-
-    .wordmark {
-      color: var(--color-text);
-      font-size: 1rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      text-decoration: none;
-    }
-
-    .site-nav ul {
-      display: flex;
-      flex-wrap: wrap;
-      gap: calc(var(--space) * 3);
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .site-nav a {
-      color: var(--color-muted);
-      font-size: 0.875rem;
-      font-weight: 500;
-      text-decoration: none;
-    }
-
-    .site-nav a:hover {
-      color: var(--color-text);
-    }
-
-    main {
-      display: block;
-    }
-
-    section {
-      padding-block: calc(var(--space) * 12);
-      border-bottom: 1px solid var(--color-border);
-    }
-
-    .section-grid {
-      display: grid;
-      grid-template-columns: 11rem minmax(0, 1fr);
-      gap: calc(var(--space) * 6);
-    }
-
-    .section-title {
-      margin: 0;
-      color: var(--color-muted);
-      font-size: 0.8125rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      line-height: 1.4;
-      text-transform: uppercase;
-    }
-
-    .section-content {
-      max-width: 50rem;
-    }
-
-    .hero {
-      padding-block: calc(var(--space) * 15);
-    }
-
-    .hero h1 {
-      max-width: 14ch;
-      margin: 0 0 calc(var(--space) * 4);
-      font-size: clamp(2.5rem, 7vw, 5.25rem);
-      font-weight: 700;
-      letter-spacing: -0.055em;
-      line-height: 0.98;
-    }
-
-    .hero .intro {
-      max-width: var(--text-width);
-      margin: 0;
-      color: var(--color-muted);
-      font-size: clamp(1.0625rem, 2vw, 1.25rem);
-      line-height: 1.62;
-    }
-
-    .hero .intro + .intro {
-      margin-top: calc(var(--space) * 2);
-    }
-
-    .hero-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space) calc(var(--space) * 3);
-      margin: calc(var(--space) * 5) 0 0;
-      padding: 0;
-      color: var(--color-muted);
-      font-size: 0.875rem;
-      list-style: none;
-    }
-
-    .hero-meta li + li::before {
-      margin-right: calc(var(--space) * 3);
-      color: var(--color-border);
-      content: "/";
-    }
-
-    .education-block h3,
-    .entry h3,
-    .project h3,
-    .publication h3 {
-      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "IBM Plex Sans", -apple-system, "Segoe UI", sans-serif;
       font-size: 1.0625rem;
-      font-weight: 600;
-      letter-spacing: -0.012em;
-      line-height: 1.4;
+      line-height: 1.65;
     }
+    h1, h2 { font-family: Literata, Georgia, serif; }
+    ::selection { background: var(--gold); color: #1b1f24; }
+    a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+    a:hover { text-decoration-color: var(--gold); text-decoration-thickness: 3px; }
+    a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+    .skip-link { position: absolute; left: 1rem; top: -4rem; padding: .5rem .75rem; background: var(--gold); color: #1b1f24; z-index: 5; }
+    .skip-link:focus { top: 1rem; }
+    .shell { width: min(100% - 2.5rem, var(--wide)); margin: 0 auto; }
+    p, ul.points, .item > .meta, dl { max-width: var(--text); }
 
-    .education-top,
-    .entry-top {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: calc(var(--space) * 3);
-      align-items: start;
-    }
+    /* Hero */
+    .hero { background: var(--blue); color: #fff; padding: 1.5rem 0 3rem; border-bottom: 6px solid var(--gold); }
+    .hero nav ul { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin: 0; padding: 0; list-style: none; font-size: .9375rem; }
+    .hero nav a { color: #d6e8f5; text-decoration: none; }
+    .hero nav a:hover { color: #fff; text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 3px; }
+    .hero h1 { margin: 2.75rem 0 1.25rem; font-size: clamp(2.5rem, 8vw, 4rem); font-weight: 600; line-height: 1; letter-spacing: -.03em; }
+    .hero h1 span { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: .1em; text-underline-offset: .12em; }
+    .hero p { margin: 0 0 .9rem; font-size: 1.125rem; }
+    .hero .status { color: #d6e8f5; font-size: 1rem; }
+    .hero a { color: #fff; }
+    .reach { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+    .reach a { padding: .5rem 1.1rem; border: 2px solid var(--gold); border-radius: 2px; font-size: .975rem; text-decoration: none; }
+    .reach a.primary { background: var(--gold); color: #1b1f24; font-weight: 600; }
+    .reach a:hover { background: #fff; border-color: #fff; color: var(--blue-deep); }
 
-    .date-place {
-      margin: 0;
-      color: var(--color-muted);
-      font-size: 0.875rem;
-      text-align: right;
-    }
+    main section { padding: 3.25rem 0 0; }
+    main section.band { background: var(--band); margin-top: 3.25rem; padding: 3.25rem 0; }
+    main section.band + section { padding-top: 3.25rem; }
+    h2 { margin: 0 0 1.5rem; color: var(--link); font-size: 1.5rem; font-weight: 600; letter-spacing: -.01em; }
+    h2::after { content: ""; display: block; width: 2.75rem; height: 4px; margin-top: .4rem; background: var(--gold); }
+    h3 { margin: 0; font-size: 1.0625rem; font-weight: 600; line-height: 1.45; }
+    .org { color: var(--link); }
+    p { margin: 0 0 1rem; }
+    .meta { margin: .125rem 0 .5rem; color: var(--muted); font-size: .9375rem; }
+    .item + .item { margin-top: 2rem; }
+    ul.points { margin: 0; padding-left: 1.15rem; }
+    ul.points li + li { margin-top: .4rem; }
+    ul.points li::marker { color: var(--gold); content: "\25A0  "; font-size: .7em; }
 
-    .role,
-    .degree {
-      margin: calc(var(--space) * 0.5) 0 0;
-      color: var(--color-muted);
-      font-size: 0.9375rem;
-    }
+    /* News */
+    ol.news { margin: 0; padding: 0; list-style: none; max-width: var(--text); }
+    ol.news li { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; padding: .5rem 0; border-top: 1px solid var(--rule); }
+    ol.news li:first-child { border-top: 0; padding-top: 0; }
+    ol.news time { color: var(--link); font-weight: 600; font-size: .9375rem; }
 
-    .coursework,
-    .research-copy {
-      max-width: var(--text-width);
-      margin: calc(var(--space) * 3) 0 0;
-    }
+    /* Publications */
+    .paper { padding-left: 1rem; border-left: 4px solid var(--blue); }
+    .paper h3 { max-width: var(--text); }
+    .paper h3 a { color: var(--ink); text-decoration: none; }
+    .paper h3 a:hover { color: var(--link); text-decoration: underline; text-decoration-color: var(--gold); }
+    .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0; }
+    .venue { padding: .05rem .5rem; background: var(--gold); color: #1b1f24; font-size: .8125rem; font-weight: 600; }
+    .role-tag { padding: .05rem .5rem; border: 1px solid var(--link); color: var(--link); font-size: .8125rem; }
+    .paper .authors { margin: 0 0 .5rem; color: var(--muted); font-size: .9375rem; }
+    .paper .links a { font-size: .9375rem; font-weight: 600; }
 
-    .entry,
-    .publication,
-    .project,
-    .skill-group {
-      padding-block: calc(var(--space) * 4);
-      border-top: 1px solid var(--color-border);
-    }
+    .other { margin-top: 2.5rem; }
+    .other h3 { color: var(--muted); }
 
-    .entry:first-child,
-    .publication:first-child,
-    .project:first-child,
-    .skill-group:first-child {
-      padding-top: 0;
-      border-top: 0;
-    }
+    dl.skills { margin: 0; display: grid; grid-template-columns: 11rem 1fr; gap: .5rem 1.5rem; max-width: none; }
+    dl.skills dt { font-weight: 600; color: var(--link); }
+    dl.skills dd { margin: 0; color: var(--muted); }
 
-    .entry:last-child,
-    .publication:last-child,
-    .project:last-child,
-    .skill-group:last-child {
-      padding-bottom: 0;
-    }
-
-    .detail-list {
-      display: grid;
-      gap: calc(var(--space) * 1.5);
-      max-width: var(--text-width);
-      margin: calc(var(--space) * 2.5) 0 0;
-      padding-left: 1.25rem;
-    }
-
-    .detail-list li::marker {
-      color: var(--color-accent);
-    }
-
-    .detail-list strong {
-      font-weight: 600;
-    }
-
-    .publication h3 a {
-      color: var(--color-text);
-    }
-
-    .publication h3 a:hover {
-      color: var(--color-accent);
-    }
-
-    .authors,
-    .venue {
-      max-width: var(--text-width);
-      margin: calc(var(--space) * 1.5) 0 0;
-      color: var(--color-muted);
-      font-size: 0.9375rem;
-    }
-
-    .venue {
-      font-style: italic;
-    }
-
-    .publication-notes {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: calc(var(--space) * 2);
-      margin-top: calc(var(--space) * 3);
-    }
-
-    .publication-notes p {
-      margin: 0;
-      padding: calc(var(--space) * 2.5);
-      border-left: 2px solid var(--color-accent);
-      background: var(--color-surface);
-      color: var(--color-muted);
-      font-size: 0.9375rem;
-    }
-
-    .publication-notes strong {
-      color: var(--color-text);
-      font-weight: 600;
-    }
-
-    .project p {
-      max-width: var(--text-width);
-      margin: calc(var(--space) * 1.5) 0 0;
-      color: var(--color-muted);
-    }
-
-    .skills-list {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: calc(var(--space) * 5);
-    }
-
-    .skill-group h3 {
-      margin: 0 0 var(--space);
-      color: var(--color-text);
-      font-size: 0.9375rem;
-      font-weight: 600;
-    }
-
-    .skill-group p {
-      margin: 0;
-      color: var(--color-muted);
-      font-size: 0.9375rem;
-    }
-
-    .contact-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: calc(var(--space) * 2) calc(var(--space) * 4);
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .contact-links a {
-      font-weight: 500;
-    }
-
-    footer {
-      padding-block: calc(var(--space) * 5);
-      color: var(--color-muted);
-      font-size: 0.8125rem;
-    }
-
-    @media (max-width: 48rem) {
-      .site-header .shell {
-        display: block;
-        padding-block: calc(var(--space) * 2.5);
-      }
-
-      .site-nav {
-        margin-top: calc(var(--space) * 2);
-        overflow-x: auto;
-      }
-
-      .site-nav ul {
-        width: max-content;
-        flex-wrap: nowrap;
-        gap: calc(var(--space) * 2.5);
-      }
-
-      .section-grid {
-        grid-template-columns: 1fr;
-        gap: calc(var(--space) * 3);
-      }
-
-      section {
-        padding-block: calc(var(--space) * 8);
-      }
-
-      .hero {
-        padding-block: calc(var(--space) * 10);
-      }
-
-      .publication-notes,
-      .skills-list {
-        grid-template-columns: 1fr;
-      }
-    }
-
+    footer { margin-top: 4rem; background: var(--blue); color: #d6e8f5; border-top: 6px solid var(--gold); padding: 2rem 0; font-size: .875rem; }
+    footer a { color: #fff; }
     @media (max-width: 34rem) {
-      .shell {
-        width: min(100% - 2rem, var(--content-width));
-      }
-
-      .education-top,
-      .entry-top {
-        grid-template-columns: 1fr;
-        gap: var(--space);
-      }
-
-      .date-place {
-        text-align: left;
-      }
-
-      .hero-meta {
-        display: grid;
-      }
-
-      .hero-meta li + li::before {
-        content: none;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
+      .hero h1 { margin-top: 2rem; }
+      .hero p { font-size: 1.0625rem; }
+      dl.skills { grid-template-columns: 1fr; gap: 0; }
+      dl.skills dd { margin-bottom: .75rem; }
+      ol.news li { grid-template-columns: 1fr; gap: 0; }
     }
   </style>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to content</a>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header">
+  <header class="hero" id="about">
     <div class="shell">
-      <a class="wordmark" href="#about" aria-label="KyungIn Nam, back to top">KyungIn Nam</a>
-      <nav class="site-nav" aria-label="Primary navigation">
+      <nav aria-label="Sections">
         <ul>
-          <li><a href="#experience">Experience</a></li>
+          <li><a href="#news">News</a></li>
           <li><a href="#publications">Publications</a></li>
           <li><a href="#projects">Projects</a></li>
-          <li><a href="#skills">Skills</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#education">Education</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
+      <h1><span>KyungIn Nam</span></h1>
+      <p>I am an undergraduate researcher in Prof. Mohsen Imani's BIAS Lab at UC Irvine, working on computer architecture and hardware-software co-design for machine learning.</p>
+      <p>The question I keep coming back to is when an optimization that looks good on paper actually makes the whole system faster or cheaper. In T-SAR, lookup tables removed the multiplications but ended up causing most of the memory traffic. I study that gap in low-precision computing, memory systems, and AI accelerators.</p>
+      <p class="status">I am also an ASIC design intern at Biio Inc. I will finish my B.S. in Electrical Engineering in March 2027 and am looking at both full-time ASIC and AI hardware roles and Ph.D. programs for Fall 2027.</p>
+      <div class="reach">
+        <a class="primary" href="KyungIn_Nam_CV.pdf">CV (PDF)</a>
+        <a href="mailto:kyungin@uci.edu">Email</a>
+        <a href="https://www.linkedin.com/in/kyungin-nam-0351bb32a/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
     </div>
   </header>
 
-  <main id="main-content">
-    <section class="hero" id="about" aria-labelledby="about-title">
+  <main id="main">
+    <section id="research" aria-labelledby="research-h">
       <div class="shell">
-        <h1 id="about-title">KyungIn Nam</h1>
-        <p class="intro">I am an Electrical Engineering student at the University of California, Irvine, expected to graduate in March 2027. I work on computer architecture for machine learning, low-precision computing, and RTL design for AI accelerators.</p>
-        <p class="intro">At Biio Inc., I research edge-AI accelerator architectures and model selected concepts in Python and SystemVerilog. In the BIAS Lab, I build Q8 fixed-point accelerator IP and run gem5 cycle-accurate simulations for CPU-based low-precision AI inference.</p>
-        <ul class="hero-meta" aria-label="Profile details">
-          <li>Irvine, CA</li>
-          <li>BS in Electrical Engineering</li>
-          <li>GPA: 3.58/4.00</li>
-        </ul>
+        <h2 id="research-h">Research interests</h2>
+        <p>Computer architecture for machine learning, low- and mixed-precision computing, hardware-software co-design for LLM inference, RTL and microarchitecture for AI accelerators, and memory and data movement.</p>
       </div>
     </section>
 
-    <section id="education" aria-labelledby="education-title">
-      <div class="shell section-grid">
-        <h2 class="section-title" id="education-title">Education</h2>
-        <div class="section-content education-block">
-          <div class="education-top">
-            <div>
-              <h3>University of California, Irvine</h3>
-              <p class="degree">Bachelor of Science in Electrical Engineering; GPA: 3.58/4.00</p>
-            </div>
-            <p class="date-place">Irvine, CA<br>Sep. 2021 – Mar. 2027 expected</p>
-          </div>
-          <p class="coursework"><strong>Relevant Coursework:</strong> Computer Architecture, Digital System Design, VLSI Design, Semiconductor Devices, Computer Networks.</p>
+    <section id="news" aria-labelledby="news-h">
+      <div class="shell">
+        <h2 id="news-h">News</h2>
+        <ol class="news">
+          <li><time datetime="2026-11">Nov. 2026</time><span>Submitted a paper to DAC 2027 as second author.</span></li>
+          <li><time datetime="2026">2026</time><span>PolyQ published at ICCAD 2026.</span></li>
+          <li><time datetime="2026-07">Jul. 2026</time><span>Started as an ASIC design intern at Biio Inc.</span></li>
+          <li><time datetime="2026">2026</time><span>T-SAR published at DATE 2026.</span></li>
+          <li><time datetime="2024-11">Nov. 2024</time><span>Joined the BIAS Lab at UC Irvine.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="publications" class="band" aria-labelledby="publications-h">
+      <div class="shell">
+        <h2 id="publications-h">Publications</h2>
+
+        <div class="item paper">
+          <h3><a href="https://www.arxiv.org/pdf/2511.13676" target="_blank" rel="noopener noreferrer">T-SAR: A Full-Stack Co-design for CPU-Only Ternary LLM Inference via In-Place SIMD ALU Reorganization</a></h3>
+          <div class="tags"><span class="venue">DATE 2026</span><span class="role-tag">Second author</span></div>
+          <p class="authors">H. Oh, <strong>K. Nam</strong>, R. Bhattacharjya, H. Chen, T. Das, S. Yun, S. Jang, A. Ding, N. Dutt, M. Imani</p>
+          <p>I ran the gem5 cycle-accurate simulations and ALU-level analysis of the ternary operators behind the performance and energy evaluation, and proposed the cache-level analysis of memory access. The paper reports 5.6 to 24.5&times; lower GEMM latency and up to 86.2&times; higher GEMV throughput than an NVIDIA Jetson AGX Orin GPU, at about 3.2% power and 1.4% area overhead in TSMC 28nm.</p>
+          <p class="links"><a href="https://www.arxiv.org/pdf/2511.13676" target="_blank" rel="noopener noreferrer">Paper PDF</a></p>
+        </div>
+
+        <div class="item paper">
+          <h3><a href="https://arxiv.org/pdf/2607.14618" target="_blank" rel="noopener noreferrer">PolyQ: Codesigning End-to-End Quantization Framework for Scalable Edge CPU LLM Inference</a></h3>
+          <div class="tags"><span class="venue">ICCAD 2026</span><span class="role-tag">Fourth author</span></div>
+          <p class="authors">H. Oh, S. Jang, H. Chen, <strong>K. Nam</strong>, S. Yun, R. Masukawa, M. Imani</p>
+          <p>I ran the mixed-precision quantization experiments and analyzed the results. PolyQ pairs quantization with system-level optimization for CPU execution and reports 2.4 to 32.1% better 3-bit perplexity and up to 70.8% less runtime activation reorder traffic.</p>
+          <p class="links"><a href="https://arxiv.org/pdf/2607.14618" target="_blank" rel="noopener noreferrer">Paper PDF</a></p>
         </div>
       </div>
     </section>
 
-    <section id="research" aria-labelledby="research-title">
-      <div class="shell section-grid">
-        <h2 class="section-title" id="research-title">Research interests</h2>
-        <div class="section-content">
-          <p class="research-copy">Computer architecture for machine learning; low-precision and mixed-precision computing; hardware–software co-design for efficient AI and LLM inference; RTL and microarchitecture design for AI accelerators; memory and data-movement optimization.</p>
+    <section id="projects" aria-labelledby="projects-h">
+      <div class="shell">
+        <h2 id="projects-h">Research projects</h2>
+
+        <div class="item">
+          <h3>Hyperdimensional computing on AMD Versal AI Engines</h3>
+          <p class="meta">BIAS Lab, ongoing</p>
+          <p>I write hyperdimensional computing primitives as separate AI Engine (AIE-ML) kernels and connect them into graphs for full workloads. The work looks at how kernel mapping and data movement between tiles decide end-to-end throughput. Details will follow publication.</p>
         </div>
-      </div>
-    </section>
 
-    <section id="experience" aria-labelledby="experience-title">
-      <div class="shell section-grid">
-        <h2 class="section-title" id="experience-title">Experience</h2>
-        <div class="section-content">
-          <article class="entry">
-            <div class="entry-top">
-              <div>
-                <h3>Biio Inc.</h3>
-                <p class="role">ASIC Desinger Intern – AI Engine, Silicon / AI Architecture</p>
-              </div>
-              <p class="date-place">Jul. 2026 – Present</p>
-            </div>
-            <ul class="detail-list">
-              <li><strong>AI Engine Architecture:</strong> Research next-generation edge-AI accelerator architectures including systolic arrays, NPU dataflow, structured sparsity, in-memory computing, transformer/attention acceleration, and SRAM-centric memory organization.</li>
-              <li><strong>Low-Precision Computing:</strong> Investigate INT4, INT8, FP8, mixed-precision, and block floating-point techniques, studying interactions among numerical precision, compute efficiency, memory traffic, accuracy, and hardware implementation cost.</li>
-              <li><strong>Architecture Tradeoff Analysis:</strong> Compare candidate accelerator techniques across throughput, memory traffic, SRAM utilization, area, power, accuracy, programmability, and implementation complexity to identify promising architectural directions.</li>
-              <li><strong>Architecture Modeling:</strong> Develop hardware-oriented Python proof-of-concept models to study accelerator compute and memory behavior and support architectural design-space exploration.</li>
-              <li><strong>RTL Exploration:</strong> Explore selected architecture concepts at the SystemVerilog RTL level and use simulation-based validation to connect architecture-level analysis with hardware implementation.</li>
-            </ul>
-          </article>
-
-          <article class="entry">
-            <div class="entry-top">
-              <div>
-                <h3>BIAS Lab, University of California, Irvine</h3>
-                <p class="role">Undergraduate Researcher (Advisor: Prof. Mohsen Imani)</p>
-              </div>
-              <p class="date-place">Irvine, CA<br>Nov. 2024 – Present</p>
-            </div>
-            <ul class="detail-list">
-              <li><strong>Fixed-Point Hardware Acceleration:</strong> Design and prototype Verilog Q8 fixed-point accelerator IP for machine-learning workloads, focusing on arithmetic datapath design and hardware-efficient computation.</li>
-              <li><strong>RTL / FPGA Evaluation:</strong> Evaluate accelerator designs through RTL simulation, synthesis, and FPGA testing, analyzing timing, throughput, resource utilization, and power tradeoffs.</li>
-              <li><strong>Quantization Tooling:</strong> Build Python tooling for AWQ-based quantization experiments and design-space exploration across numerical precision and accelerator configurations.</li>
-              <li><strong>Computer Architecture Simulation:</strong> Run gem5 cycle-accurate simulations and performance–energy analysis for CPU-based low-precision AI inference and architectural co-design research.</li>
-              <li><strong>Research Publications:</strong> Contributed to two co-authored conference publications, including DATE 2026 and ICCAD 2026, with primary hands-on simulation contributions to T-SAR and theoretical review contributions to PolyQ.</li>
-            </ul>
-          </article>
-
-          <article class="entry">
-            <div class="entry-top">
-              <div>
-                <h3>Hackers Fab</h3>
-                <p class="role">Semiconductor Engineering Intern</p>
-              </div>
-              <p class="date-place">Irvine, CA<br>Oct. 2024 – Mar. 2025</p>
-            </div>
-            <ul class="detail-list">
-              <li><strong>Semiconductor Fabrication:</strong> Participated in an in-house semiconductor fabrication flow, including device layout preparation, mask preparation, lithography exposure and alignment, and downstream fabrication processes.</li>
-              <li><strong>Lithography:</strong> Supported lithography stepper operation, wafer exposure, and alignment, gaining hands-on experience connecting semiconductor design concepts with physical fabrication processes.</li>
-            </ul>
-          </article>
-
-          <article class="entry">
-            <div class="entry-top">
-              <div>
-                <h3>Mandatory Korean National Service</h3>
-                <p class="role">Social Service Personnel, Ganghwa Food Market</p>
-              </div>
-              <p class="date-place">Incheon, Republic of Korea<br>Aug. 2022 – May 2024</p>
-            </div>
-          </article>
-
-          <article class="entry">
-            <div class="entry-top">
-              <div>
-                <h3>High School Student Research Mentoring</h3>
-                <p class="role">Volunteer Mentor</p>
-              </div>
-              <p class="date-place">Irvine, CA<br>2025 – Present</p>
-            </div>
-            <ul class="detail-list">
-              <li><strong>Project Mentoring:</strong> Designed a 7-week project curriculum introducing high school students to applied deep learning, including dataset preparation, YOLOv8 training, model evaluation, and interpretation of experimental results.</li>
-              <li><strong>Research Guidance:</strong> Guided students through a survey-based research project, including experiment design, statistical analysis, figure preparation, and technical communication.</li>
-            </ul>
-          </article>
+        <div class="item">
+          <h3>PEANO-ViT softmax in RTL</h3>
+          <p>Reimplemented the published PEANO-ViT softmax approximation as a Q8 fixed-point Verilog datapath. Checked functional and numerical behavior in simulation, then synthesized it on FPGA and measured timing, LUT/FF use, and approximation accuracy.</p>
         </div>
-      </div>
-    </section>
 
-    <section id="publications" aria-labelledby="publications-title">
-      <div class="shell section-grid">
-        <h2 class="section-title" id="publications-title">Publications</h2>
-        <div class="section-content">
-          <article class="publication">
-            <h3><a href="https://www.arxiv.org/pdf/2511.13676" target="_blank" rel="noopener noreferrer">T-SAR: A Full-Stack Co-design for CPU-Only Ternary LLM Inference via In-Place SIMD ALU Reorganization</a></h3>
-            <p class="authors">H. Oh, <strong>K. Nam</strong>, R. Bhattacharjya, H. Chen, T. Das, S. Yun, S. Jang, A. Ding, N. Dutt, M. Imani</p>
-            <p class="venue">Design, Automation &amp; Test in Europe Conference &amp; Exhibition (DATE), 2026</p>
-            <div class="publication-notes">
-              <p><strong>Contribution.</strong> Performed gem5 cycle-accurate simulations and ALU-level ternary-operator analysis used in the paper's performance–energy evaluation of CPU-based ternary inference. Analyzed architectural implications of mapping ternary computation onto CPU SIMD datapaths with limited hardware modification.</p>
-              <p><strong>Results.</strong> T-SAR reported 5.6–24.5× GEMM latency reduction and up to 86.2× GEMV throughput improvement over an NVIDIA Jetson AGX Orin GPU, with approximately 3.2% power and 1.4% area overhead in a TSMC 28nm implementation.</p>
-            </div>
-          </article>
-
-          <article class="publication">
-            <h3><a href="https://arxiv.org/pdf/2607.14618" target="_blank" rel="noopener noreferrer">PolyQ: Codesigning End-to-End Quantization Framework for Scalable Edge CPU LLM Inference</a></h3>
-            <p class="authors">H. Oh, S. Jang, H. Chen, <strong>K. Nam</strong>, S. Yun, R. Masukawa, M. Imani</p>
-            <p class="venue">International Conference on Computer-Aided Design (ICCAD), 2026, accepted</p>
-            <div class="publication-notes">
-              <p><strong>Contribution.</strong> Contributed to theoretical review and technical discussion of mixed-precision quantization for CPU-oriented low-bit LLM inference.</p>
-              <p><strong>Results.</strong> PolyQ combines quantization with system-level optimization for efficient CPU execution, reporting 2.4–32.1% improvement in 3-bit perplexity and up to 70.8% reduction in runtime activation reorder traffic.</p>
-            </div>
-          </article>
+        <div class="item">
+          <h3>Five-stage pipelined MIPS CPU</h3>
+          <p>Built the datapath and per-instruction control for a fetch, decode, execute, memory, writeback pipeline in Verilog, and verified it in RTL simulation by tracing register, memory, and pipeline state across instruction sequences.</p>
         </div>
-      </div>
-    </section>
 
-    <section id="projects" aria-labelledby="projects-title">
-      <div class="shell section-grid">
-        <h2 class="section-title" id="projects-title">Selected projects</h2>
-        <div class="section-content">
-          <article class="project">
-            <h3>5-Stage Pipelined MIPS CPU RTL</h3>
-            <p>Designed and implemented a 5-stage pipelined MIPS CPU in Verilog, partitioning instruction execution into Fetch, Decode, Execute, Memory, and Writeback stages. Implemented the RTL datapath and instruction-specific control logic. Verified execution through RTL simulation by tracing register, memory, and pipeline state across instruction sequences.</p>
-          </article>
-
-          <article class="project">
-            <h3>PEANO-ViT Softmax RTL Reimplementation</h3>
-            <p>Reimplemented the published PEANO-ViT softmax approximation architecture as a Q8 fixed-point Verilog datapath. Validated functional and numerical behavior through RTL simulation. Synthesized the design on FPGA and evaluated timing, LUT/FF resource utilization, functional correctness, and approximation accuracy.</p>
-          </article>
-
-          <article class="project">
-            <h3>UART Transmitter / Receiver RTL</h3>
-            <p>Designed and verified UART transmitter and receiver modules in Verilog/SystemVerilog, implementing baud-rate timing, serialization/deserialization, control state machines, and functional RTL simulation.</p>
-          </article>
-
-          <article class="project">
-            <h3>Custom Quadcopter Drone</h3>
-            <p>Built a quadcopter platform from individual components, integrating flight-control electronics, motors, power-delivery hardware, communication components, and mechanical structures. Configured communication and connectivity components, then performed system-level testing and debugging.</p>
-          </article>
-
-          <article class="project">
-            <h3>Robotic Walker Prototype</h3>
-            <p>Contributed to a robotic walker prototype through hardware assembly, mechanical/electrical integration, and system-level testing. Worked with electromechanical components to identify integration issues and support iterative prototype development and functional validation.</p>
-          </article>
+        <div class="item">
+          <h3>UART transmitter and receiver</h3>
+          <p>Verilog/SystemVerilog modules covering baud-rate timing, serialization and deserialization, and the control state machines, verified in simulation.</p>
         </div>
-      </div>
-    </section>
 
-    <section id="skills" aria-labelledby="skills-title">
-      <div class="shell section-grid">
-        <h2 class="section-title" id="skills-title">Technical skills</h2>
-        <div class="section-content skills-list">
-          <div class="skill-group">
-            <h3>Computer Architecture</h3>
-            <p>Pipelined Processors, CPU Architecture, RTL Design, Hardware Acceleration, Memory-Compute Tradeoffs</p>
-          </div>
-          <div class="skill-group">
-            <h3>AI Hardware</h3>
-            <p>Quantization, Mixed Precision, Systolic Arrays, NPU Dataflow, Fixed-Point Arithmetic, Edge AI / LLM Inference</p>
-          </div>
-          <div class="skill-group">
-            <h3>HDL / Verification</h3>
-            <p>SystemVerilog, Verilog, VHDL, Self-Checking Testbenches, Assertions</p>
-          </div>
-          <div class="skill-group">
-            <h3>EDA / Hardware Flow</h3>
-            <p>Cadence Genus, Xcelium, ModelSim, Static Timing Analysis, Virtuoso, Xilinx Vivado, FPGA Synthesis</p>
-          </div>
-          <div class="skill-group">
-            <h3>Programming / Tools</h3>
-            <p>C, C++, Python, PyTorch, Tcl, Git, Linux, Makefile, gem5, LTspice</p>
-          </div>
-          <div class="skill-group">
-            <h3>Languages</h3>
-            <p>Korean (native), English (fluent)</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" aria-labelledby="contact-title">
-      <div class="shell section-grid">
-        <h2 class="section-title" id="contact-title">Contact</h2>
-        <div class="section-content">
-          <ul class="contact-links">
-            <li><a href="mailto:kyungin@uci.edu">kyungin@uci.edu</a></li>
-            <li><a href="tel:+19496868764">+1-949-686-8764</a></li>
-            <li><a href="https://www.linkedin.com/in/kyungin-nam-0351bb32a/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <div class="other">
+          <h3>Other projects</h3>
+          <ul class="points">
+            <li>Quadcopter built from parts: flight controller, motors, power delivery, communication modules, and frame, debugged as a full system.</li>
+            <li>Robotic walker prototype: assembly, mechanical and electrical integration, and fixing integration problems found in testing.</li>
           </ul>
         </div>
       </div>
     </section>
+
+    <section id="experience" aria-labelledby="experience-h">
+      <div class="shell">
+        <h2 id="experience-h">Research and industry experience</h2>
+
+        <div class="item">
+          <h3 class="org">BIAS Lab, UC Irvine</h3>
+          <p class="meta">Undergraduate Researcher, advisor Prof. Mohsen Imani. Irvine, CA, Nov. 2024 to present</p>
+          <ul class="points">
+            <li>Showed that lookup tables caused 87.6% of memory transactions in T-SAR's ternary kernels by proposing and running a cache-level analysis.</li>
+            <li>Produced the performance and energy results for T-SAR (DATE 2026, second author) by running gem5 cycle-accurate simulations of CPU-based ternary inference.</li>
+            <li>Ran the mixed-precision quantization experiments and analysis for PolyQ (ICCAD 2026). Second author on a paper under review at DAC 2027.</li>
+            <li>Evaluated Verilog Q8 fixed-point accelerator IP for ML workloads on timing, throughput, resource use, and power through RTL simulation, synthesis, and FPGA testing.</li>
+            <li>Built Python tooling for AWQ-based quantization experiments to explore precision and accelerator configurations.</li>
+          </ul>
+        </div>
+
+        <div class="item">
+          <h3 class="org">Biio Inc.</h3>
+          <p class="meta">ASIC Designer Intern, AI Engine (Silicon / AI Architecture). Jul. 2026 to present</p>
+          <ul class="points">
+            <li>Narrowed down architecture directions for an edge-AI engine by comparing systolic arrays, NPU dataflow, structured sparsity, in-memory computing, attention acceleration, and SRAM-centric memory on throughput, memory traffic, SRAM use, area, power, and accuracy.</li>
+            <li>Quantified how INT4, INT8, FP8, mixed-precision, and block floating-point formats trade accuracy against memory traffic and hardware cost by building Python proof-of-concept models of accelerator compute and memory behavior.</li>
+            <li>Checked architecture-level estimates against hardware by prototyping selected concepts in SystemVerilog RTL and validating them in simulation.</li>
+          </ul>
+        </div>
+
+        <div class="item">
+          <h3 class="org">Hackers Fab</h3>
+          <p class="meta">Semiconductor Engineering Intern. Irvine, CA, Oct. 2024 to Mar. 2025</p>
+          <p>Worked through an in-house fabrication flow: layout and mask preparation, lithography exposure and alignment, and later process steps. Helped run the lithography stepper for wafer exposure and alignment.</p>
+        </div>
+
+        <div class="item">
+          <h3 class="org">High school research mentoring</h3>
+          <p class="meta">Volunteer Mentor. Irvine, CA, 2025 to present</p>
+          <ul class="points">
+            <li>Took high school students from dataset preparation through YOLOv8 training and evaluation by designing a 7-week applied deep learning curriculum.</li>
+            <li>Guided a survey-based research project through experiment design, statistics, figures, and writing.</li>
+          </ul>
+        </div>
+
+        <div class="item">
+          <h3 class="org">Korean National Service (mandatory)</h3>
+          <p class="meta">Social Service Personnel, Ganghwa Food Market. Incheon, Korea, Aug. 2022 to May 2024</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" aria-labelledby="education-h">
+      <div class="shell">
+        <h2 id="education-h">Education</h2>
+        <h3 class="org">University of California, Irvine</h3>
+        <p class="meta">B.S. in Electrical Engineering, Sep. 2021 to Mar. 2027 (expected). GPA 3.56/4.00</p>
+        <p>Relevant coursework: computer architecture, digital system design, VLSI design, semiconductor devices, computer networks.</p>
+      </div>
+    </section>
+
+    <section id="skills" aria-labelledby="skills-h">
+      <div class="shell">
+        <h2 id="skills-h">Technical skills</h2>
+        <dl class="skills">
+          <dt>Hardware</dt>
+          <dd>SystemVerilog, Verilog, VHDL, self-checking testbenches, assertions, fixed-point datapaths, quantization and mixed precision</dd>
+          <dt>Tools</dt>
+          <dd>Cadence Genus, Xcelium, Virtuoso, ModelSim, Xilinx Vivado, AMD Vitis, static timing analysis, gem5, LTspice</dd>
+          <dt>Software</dt>
+          <dd>C, C++, Python, PyTorch, Tcl, Git, Linux, Make</dd>
+          <dt>Languages</dt>
+          <dd>Korean (native), English (fluent)</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section id="background" aria-labelledby="background-h">
+      <div class="shell">
+        <h2 id="background-h">Personal background</h2>
+        <p>I was born in Korea and grew up in Hanoi, where I studied on my own through homeschooling from sixth grade until I came to UCI. Power outages there were common enough that some days I could not turn on a computer at all, which is a big part of why I care about making AI hardware efficient.</p>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-h">
+      <div class="shell">
+        <h2 id="contact-h">Contact</h2>
+        <p><a href="mailto:kyungin@uci.edu">kyungin@uci.edu</a><br>
+          <a href="https://www.linkedin.com/in/kyungin-nam-0351bb32a/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
+      </div>
+    </section>
   </main>
 
-  <footer>
-    <div class="shell">&copy; 2026 KyungIn Nam</div>
-  </footer>
+  <footer><div class="shell">&copy; 2026 KyungIn Nam. <a href="mailto:kyungin@uci.edu">kyungin@uci.edu</a></div></footer>
 </body>
 </html>
